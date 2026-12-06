@@ -1,0 +1,273 @@
+{
+  "selected_model": "Logistic Regression",
+  "rows_used": 7380,
+  "crop_classes": 41,
+  "validation_accuracy": 0.9376693766937669,
+  "validation_macro_f1": 0.9371977330775484,
+  "validation_weighted_f1": 0.9371977330775483,
+  "best_parameters": {
+    "classifier__solver": "lbfgs",
+    "classifier__C": 10
+  },
+  "classification_report": {
+    "banana": {
+      "precision": 0.9722222222222222,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9722222222222222,
+      "support": 36.0
+    },
+    "barley": {
+      "precision": 0.8205128205128205,
+      "recall": 0.8888888888888888,
+      "f1-score": 0.8533333333333334,
+      "support": 36.0
+    },
+    "brinjal": {
+      "precision": 0.96875,
+      "recall": 0.8611111111111112,
+      "f1-score": 0.9117647058823529,
+      "support": 36.0
+    },
+    "cabbage": {
+      "precision": 0.9411764705882353,
+      "recall": 0.8888888888888888,
+      "f1-score": 0.9142857142857143,
+      "support": 36.0
+    },
+    "carrot": {
+      "precision": 0.9230769230769231,
+      "recall": 1.0,
+      "f1-score": 0.96,
+      "support": 36.0
+    },
+    "cauliflower": {
+      "precision": 0.8333333333333334,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.8974358974358975,
+      "support": 36.0
+    },
+    "chickpea": {
+      "precision": 0.9722222222222222,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9722222222222222,
+      "support": 36.0
+    },
+    "chili": {
+      "precision": 0.8918918918918919,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.9041095890410958,
+      "support": 36.0
+    },
+    "coconut": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 36.0
+    },
+    "coffee": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 36.0
+    },
+    "cotton": {
+      "precision": 0.972972972972973,
+      "recall": 1.0,
+      "f1-score": 0.9863013698630136,
+      "support": 36.0
+    },
+    "cucumber": {
+      "precision": 0.9210526315789473,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9459459459459459,
+      "support": 36.0
+    },
+    "garlic": {
+      "precision": 0.8125,
+      "recall": 0.7222222222222222,
+      "f1-score": 0.7647058823529411,
+      "support": 36.0
+    },
+    "ginger": {
+      "precision": 0.9117647058823529,
+      "recall": 0.8611111111111112,
+      "f1-score": 0.8857142857142857,
+      "support": 36.0
+    },
+    "groundnut": {
+      "precision": 0.9705882352941176,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.9428571428571428,
+      "support": 36.0
+    },
+    "jute": {
+      "precision": 0.9210526315789473,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9459459459459459,
+      "support": 36.0
+    },
+    "lentil": {
+      "precision": 0.9722222222222222,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9722222222222222,
+      "support": 36.0
+    },
+    "maize": {
+      "precision": 0.9428571428571428,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.9295774647887324,
+      "support": 36.0
+    },
+    "mango": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 36.0
+    },
+    "millet": {
+      "precision": 0.9473684210526315,
+      "recall": 1.0,
+      "f1-score": 0.972972972972973,
+      "support": 36.0
+    },
+    "mungbean": {
+      "precision": 1.0,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9859154929577465,
+      "support": 36.0
+    },
+    "mustard": {
+      "precision": 0.84375,
+      "recall": 0.75,
+      "f1-score": 0.7941176470588235,
+      "support": 36.0
+    },
+    "okra": {
+      "precision": 0.9714285714285714,
+      "recall": 0.9444444444444444,
+      "f1-score": 0.9577464788732394,
+      "support": 36.0
+    },
+    "onion": {
+      "precision": 0.9354838709677419,
+      "recall": 0.8055555555555556,
+      "f1-score": 0.8656716417910447,
+      "support": 36.0
+    },
+    "papaya": {
+      "precision": 0.972972972972973,
+      "recall": 1.0,
+      "f1-score": 0.9863013698630136,
+      "support": 36.0
+    },
+    "peas": {
+      "precision": 0.8421052631578947,
+      "recall": 0.8888888888888888,
+      "f1-score": 0.8648648648648649,
+      "support": 36.0
+    },
+    "pigeonpea": {
+      "precision": 0.9166666666666666,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.9166666666666666,
+      "support": 36.0
+    },
+    "potato": {
+      "precision": 1.0,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9859154929577465,
+      "support": 36.0
+    },
+    "rice": {
+      "precision": 0.8947368421052632,
+      "recall": 0.9444444444444444,
+      "f1-score": 0.918918918918919,
+      "support": 36.0
+    },
+    "safflower": {
+      "precision": 1.0,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9859154929577465,
+      "support": 36.0
+    },
+    "sesame": {
+      "precision": 0.972972972972973,
+      "recall": 1.0,
+      "f1-score": 0.9863013698630136,
+      "support": 36.0
+    },
+    "sorghum": {
+      "precision": 1.0,
+      "recall": 0.9444444444444444,
+      "f1-score": 0.9714285714285714,
+      "support": 36.0
+    },
+    "soybean": {
+      "precision": 0.9722222222222222,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9722222222222222,
+      "support": 36.0
+    },
+    "sugarcane": {
+      "precision": 1.0,
+      "recall": 0.9444444444444444,
+      "f1-score": 0.9714285714285714,
+      "support": 36.0
+    },
+    "sunflower": {
+      "precision": 0.8974358974358975,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9333333333333333,
+      "support": 36.0
+    },
+    "tea": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 36.0
+    },
+    "tomato": {
+      "precision": 0.85,
+      "recall": 0.9444444444444444,
+      "f1-score": 0.8947368421052632,
+      "support": 36.0
+    },
+    "turmeric": {
+      "precision": 0.8918918918918919,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.9041095890410958,
+      "support": 36.0
+    },
+    "urdbean": {
+      "precision": 0.972972972972973,
+      "recall": 1.0,
+      "f1-score": 0.9863013698630136,
+      "support": 36.0
+    },
+    "watermelon": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 36.0
+    },
+    "wheat": {
+      "precision": 0.8484848484848485,
+      "recall": 0.7777777777777778,
+      "f1-score": 0.8115942028985508,
+      "support": 36.0
+    },
+    "accuracy": 0.9376693766937669,
+    "macro avg": {
+      "precision": 0.9385046302577295,
+      "recall": 0.937669376693767,
+      "f1-score": 0.9371977330775484,
+      "support": 1476.0
+    },
+    "weighted avg": {
+      "precision": 0.9385046302577293,
+      "recall": 0.9376693766937669,
+      "f1-score": 0.9371977330775483,
+      "support": 1476.0
+    }
+  }
+}

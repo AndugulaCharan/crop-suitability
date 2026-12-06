@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crop Recommendations</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 30px 16px;
+      font-family: Arial, sans-serif;
+      color: #243b2d;
+      background: #f3f7f2;
+    }
+    main {
+      max-width: 760px;
+      margin: 30px auto;
+      padding: 28px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 3px 15px rgba(0, 0, 0, .06);
+    }
+    h1, h2 { color: #176b3a; }
+    .crop {
+      margin: 14px 0;
+      padding: 18px;
+      border: 1px solid #dcebdd;
+      border-radius: 9px;
+    }
+    .crop-name { font-size: 20px; font-weight: bold; }
+    .score { float: right; font-weight: bold; color: #176b3a; }
+    .button {
+      display: inline-block;
+      margin: 12px 8px 0 0;
+      padding: 12px 18px;
+      border-radius: 7px;
+      background: #176b3a;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .button.secondary { background: #e7f3e9; color: #176b3a; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Crop recommendations</h1>
+    <p>Here are the top recommendations for the conditions you entered.</p>
+
+    {% if recommendations %}
+      {% for item in recommendations %}
+        <section class="crop">
+          <span class="crop-name">{{ item.crop | title }}</span>
+          <span class="score">
+            {{ "%.1f"|format(item.score * 100) }}%
+          </span>
+          <div style="clear: both;"></div>
+        </section>
+      {% endfor %}
+    {% else %}
+      <p>No recommendations were returned. Please try different conditions.</p>
+    {% endif %}
+
+    <a class="button" href="/input">Try again</a>
+    <a class="button secondary" href="/">Dashboard</a>
+  </main>
+</body>
+</html>

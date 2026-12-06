@@ -1,0 +1,11 @@
+feature_perturbed,prediction_change_rate
+P_mg_kg,0.015
+pH,0.015
+rainfall_mm_growing_season,0.015
+N_mg_kg,0.01
+soil_moisture_pct,0.01
+humidity_pct,0.01
+electrical_conductivity_dS_m,0.005
+temperature_C,0.005
+K_mg_kg,0.0
+organic_carbon_pct,0.0

@@ -1,0 +1,11 @@
+feature,training_min,training_max
+N_mg_kg,5.0,169.03
+P_mg_kg,5.0,100.0
+K_mg_kg,5.0,150.0
+temperature_C,8.0,39.88
+humidity_pct,25.0,98.0
+pH,4.5,8.5
+rainfall_mm_growing_season,150.0,2600.0
+soil_moisture_pct,7.0,61.0
+organic_carbon_pct,0.2,3.5
+electrical_conductivity_dS_m,0.1,2.49

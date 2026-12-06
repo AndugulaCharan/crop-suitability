@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Crop Suitability</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .dashboard {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8%;
+      color: white;
+      background:
+        linear-gradient(rgba(0, 25, 10, 0.48), rgba(0, 25, 10, 0.48)),
+        url("/static/images/crop-field.webp") center / cover no-repeat;
+    }
+
+    .content {
+      max-width: 680px;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(42px, 7vw, 76px);
+    }
+
+    p {
+      font-size: clamp(18px, 2.5vw, 24px);
+      line-height: 1.6;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 15px 24px;
+      border-radius: 8px;
+      background: #176b3a;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      background: #10552d;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="dashboard">
+    <section class="content">
+      <h1>Smart Crop Suitability</h1>
+      <p>
+        Get crop recommendations using your farm’s location,
+        local weather, and soil conditions.
+      </p>
+      <a class="button" href="/input">Start prediction</a>
+    </section>
+  </main>
+</body>
+</html>
