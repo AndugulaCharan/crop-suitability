@@ -1,11 +1,17 @@
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
-from .database import save_prediction
+from .database import (
+    delete_prediction,
+    get_prediction,
+    list_predictions,
+    save_prediction,
+    update_prediction,
+)
 from .recommend import recommend_crops
 
 
@@ -110,12 +116,13 @@ async def predict(request: Request):
     try:
         validate_input_ranges(inputs)
         recommendations = recommend_crops(inputs)
-        save_prediction(inputs, recommendations)
+        prediction_id = save_prediction(inputs, recommendations)
 
         return render_page(
             request,
             "results.html",
             recommendations=recommendations,
+            prediction_id=prediction_id,
         )
 
     except (ValueError, FileNotFoundError) as error:
@@ -134,16 +141,85 @@ async def predict(request: Request):
 
 @router.post("/api/predict")
 async def api_predict(data: CropInput):
-    inputs = data.dict()
+    inputs = data.model_dump()
 
     try:
         validate_input_ranges(inputs)
         recommendations = recommend_crops(inputs)
-        save_prediction(inputs, recommendations)
+        prediction_id = save_prediction(inputs, recommendations)
 
-        return {"recommendations": recommendations}
+        return {
+            "id": prediction_id,
+            "recommendations": recommendations,
+        }
 
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error))
     except FileNotFoundError as error:
         raise HTTPException(status_code=500, detail=str(error))
+
+
+@router.get("/api/predictions")
+async def api_list_predictions(
+    limit: int = Query(default=50, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+):
+    return {
+        "predictions": list_predictions(limit=limit, offset=offset),
+        "limit": limit,
+        "offset": offset,
+    }
+
+
+@router.get("/api/predictions/{prediction_id}")
+async def api_get_prediction(prediction_id: int):
+    prediction = get_prediction(prediction_id)
+
+    if prediction is None:
+        raise HTTPException(status_code=404, detail="Prediction not found.")
+
+    return prediction
+
+
+@router.put("/api/predictions/{prediction_id}")
+async def api_update_prediction(prediction_id: int, data: CropInput):
+    inputs = data.model_dump()
+
+    try:
+        validate_input_ranges(inputs)
+        recommendations = recommend_crops(inputs)
+        updated = update_prediction(
+            prediction_id,
+            inputs,
+            recommendations,
+        )
+
+        if not updated:
+            raise HTTPException(
+                status_code=404,
+                detail="Prediction not found.",
+            )
+
+        return {
+            "id": prediction_id,
+            "recommendations": recommendations,
+            "message": "Prediction updated.",
+        }
+
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error))
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=500, detail=str(error))
+
+
+@router.delete("/api/predictions/{prediction_id}")
+async def api_delete_prediction(prediction_id: int):
+    deleted = delete_prediction(prediction_id)
+
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Prediction not found.")
+
+    return {
+        "id": prediction_id,
+        "message": "Prediction deleted.",
+    }
